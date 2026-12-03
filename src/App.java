@@ -3,8 +3,26 @@ public class App {
     public static void main(String[] args) {
         //runEjemplo1();
         //runEjemplo2();
-        runEjemplo3();
+        //runEjemplo3();
+        runEjemplo4();
     }
+    /**
+     * Metodo para validar el texto palindromo
+     */
+    private static void runEjemplo4() {
+    String text = "radar";
+    boolean res = isPalindromo(text, 0, text.length() - 1);
+    System.out.println("El texto es palindromo " + (res ? "Si" : "No"));
+    }
+
+    private static boolean isPalindromo(String text, int inicio, int fin) {
+        if (inicio > fin)
+            return false;
+        if(text.charAt(inicio) != text.charAt(fin))
+            return false;
+        return isPalindromo(text, inicio + 1, fin - 1);
+    }
+
 
     /**
      * Maximo en un arreglo
